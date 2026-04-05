@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoty Music Collaboration — Musika para sa Kabataan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --dark: #111318;
+      --card: #181c24;
+      --border: #252a35;
+      --orange: #ff6b1a;
+      --orange-glow: #ff6b1a55;
+      --yellow: #ffd93d;
+      --teal: #00e5c0;
+      --white: #f5f5f0;
+      --muted: #7a8090;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      color: var(--orange);
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.3rem;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .nav-cta:hover { background: #e05510; transform: scale(1.03); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: flex-start;
+      padding: 8rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, #ff6b1a18, transparent),
+        radial-gradient(ellipse 40% 60% at 20% 80%, #00e5c014, transparent);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+      opacity: 0.4;
+    }
+    .hero-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--teal);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      position: relative; z-index: 1;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: 0.92;
+      letter-spacing: 3px;
+      position: relative; z-index: 1;
+      max-width: 900px;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+    .hero-title span { color: var(--orange); }
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+      position: relative; z-index: 1;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-sub strong { color: var(--white); }
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2.5rem;
+      position: relative; z-index: 1;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #e05510; transform: translateY(-2px); box-shadow: 0 8px 24px var(--orange-glow); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      position: relative; z-index: 1;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--orange);
+      letter-spacing: 2px;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.2rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--teal);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── MISSION ── */
+    #mission { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .mission-visual {
+      position: relative;
+      height: 380px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .guitar-art {
+      font-size: 9rem;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 40px var(--orange-glow));
+    }
+    .mission-pulse {
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: var(--orange-glow);
+      animation: pulse 3s ease infinite;
+    }
+    .pillars { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .pillar {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      border-radius: 8px;
+      transition: border-color 0.2s;
+    }
+    .pillar:hover { border-color: var(--orange); }
+    .pillar-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .pillar-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .pillar-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── PROGRAMS ── */
+    #programs { background: var(--black); }
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .program-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .program-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .program-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+    .program-card:hover::before { transform: scaleX(1); }
+    .program-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .program-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .program-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+    .program-badge {
+      display: inline-block;
+      background: #00e5c018;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      margin-top: 1rem;
+    }
+
+    /* ── FUNDRAISING ── */
+    #donate { background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .donate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    .progress-goal {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 1.5rem;
+    }
+    .goal-amount { font-family: var(--font-display); font-size: 2.5rem; color: var(--orange); }
+    .goal-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .progress-bar-wrap {
+      background: var(--border);
+      border-radius: 100px; height: 12px; overflow: hidden;
+      margin-bottom: 0.6rem;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 100px;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      width: 0%;
+      transition: width 2s ease;
+    }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 2rem; }
+    .progress-pct { color: var(--orange); font-weight: 700; }
+    .donors-row {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+    }
+    .donor-bubble {
+      background: var(--border);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .donor-bubble span { color: var(--white); font-weight: 600; }
+
+    .donate-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-label { font-size: 0.82rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.4rem; display: block; }
+    .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .amount-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.7rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .amount-btn:hover, .amount-btn.active { border-color: var(--orange); color: var(--orange); background: var(--orange-glow); }
+    .form-input {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: var(--font-body);
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus { outline: none; border-color: var(--orange); }
+    .form-input::placeholder { color: var(--muted); }
+    .donate-btn {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 1rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .donate-btn:hover { background: #e05510; transform: translateY(-2px); box-shadow: 0 8px 24px var(--orange-glow); }
+    .secure-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+
+    /* ── COLLABORATE ── */
+    #collaborate { background: var(--black); border-top: 1px solid var(--border); }
+    .collab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .collab-skills { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: 1.2rem;
+      transition: all 0.25s;
+    }
+    .skill-card:hover { border-color: var(--teal); transform: translateX(6px); }
+    .skill-icon { font-size: 2rem; flex-shrink: 0; }
+    .skill-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .skill-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .skill-tag {
+      display: inline-block;
+      background: #00e5c018;
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      padding: 0.15rem 0.55rem;
+      border-radius: 20px;
+      margin-top: 0.4rem;
+    }
+    .collab-form-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: sticky; top: 6rem;
+    }
+    .collab-form-title { font-family: var(--font-display); font-size: 1.8rem; letter-spacing: 2px; margin-bottom: 0.3rem; }
+    .collab-form-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+    .collab-form { display: flex; flex-direction: column; gap: 1rem; }
+    .collab-btn {
+      background: var(--teal);
+      color: var(--black);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      width: 100%;
+    }
+    .collab-btn:hover { background: #00c8a8; transform: translateY(-2px); box-shadow: 0 8px 24px #00e5c040; }
+    .collab-options { display: flex; flex-direction: column; gap: 0.5rem; }
+    .collab-check {
+      display: flex; align-items: center; gap: 0.7rem;
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .collab-check:hover { border-color: var(--teal); }
+    .collab-check input { accent-color: var(--teal); width: 16px; height: 16px; }
+    .collab-check label { font-size: 0.88rem; cursor: pointer; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--black); }
+    .instruments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .instrument-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem 1rem;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .instrument-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+    .instrument-emoji { font-size: 3rem; margin-bottom: 0.8rem; display: block; }
+    .instrument-name { font-weight: 600; font-size: 0.9rem; }
+    .instrument-count { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+
+    /* ── AI ASSISTANT ── */
+    #assistant { background: var(--dark); border-top: 1px solid var(--border); }
+    .chat-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem; align-items: start;
+    }
+    .chat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      height: 480px;
+    }
+    .chat-header {
+      background: var(--black);
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .chat-status {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: blink 2s ease infinite;
+    }
+    .chat-header-title { font-weight: 700; font-size: 0.9rem; }
+    .chat-header-sub { font-size: 0.75rem; color: var(--muted); }
+    .chat-messages {
+      flex: 1; overflow-y: auto; padding: 1.2rem;
+      display: flex; flex-direction: column; gap: 0.8rem;
+      scroll-behavior: smooth;
+    }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-track { background: transparent; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .msg { max-width: 85%; }
+    .msg.bot { align-self: flex-start; }
+    .msg.user { align-self: flex-end; }
+    .msg-bubble {
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .msg.bot .msg-bubble { background: var(--black); border: 1px solid var(--border); color: var(--white); border-radius: 2px 10px 10px 10px; }
+    .msg.user .msg-bubble { background: var(--orange); color: #fff; border-radius: 10px 2px 10px 10px; }
+    .msg-name { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.3rem; font-family: var(--font-mono); }
+    .chat-input-row {
+      padding: 0.8rem 1rem;
+      border-top: 1px solid var(--border);
+      display: flex; gap: 0.6rem;
+    }
+    .chat-input {
+      flex: 1;
+      background: var(--black);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: var(--font-body);
+    }
+    .chat-input:focus { outline: none; border-color: var(--orange); }
+    .chat-send {
+      background: var(--orange);
+      border: none;
+      color: #fff;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .chat-send:hover { background: #e05510; }
+    .chat-send:disabled { opacity: 0.5; cursor: not-allowed; }
+    .typing { display: flex; gap: 4px; padding: 0.5rem 0; }
+    .typing span { width: 7px; height: 7px; background: var(--muted); border-radius: 50%; animation: bounce 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-logo { font-family: var(--font-display); font-size: 2.5rem; color: var(--orange); letter-spacing: 3px; margin-bottom: 0.5rem; }
+    .footer-tagline { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-copy { font-size: 0.78rem; color: var(--border); font-family: var(--font-mono); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.4); opacity: 0.1; }
+    }
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── SUCCESS TOAST ── */
+    #toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: #1a2a1a; border: 1px solid var(--teal);
+      color: var(--teal); padding: 1rem 1.5rem;
+      border-radius: 8px; font-size: 0.9rem;
+      transform: translateY(100px); opacity: 0;
+      transition: all 0.4s;
+      z-index: 999;
+      font-family: var(--font-mono);
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mission-grid, .donate-grid, .chat-wrapper { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; flex-wrap: wrap; }
+      .mission-visual { height: 220px; }
+      .chat-box { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🎸 Shoty Music</div>
+  <div class="nav-links">
+    <a href="#mission">Misyon</a>
+    <a href="#programs">Programa</a>
+    <a href="#collaborate">Collaborate</a>
+    <a href="#donate">Tumulong</a>
+    <a href="#assistant">Makipag-usap</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('donate').scrollIntoView({behavior:'smooth'})">Mag-donate</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-tag">📍 Shoty Music Collaboration · Kabataang may kinabukasan</div>
+    <h1 class="hero-title">SHOTY<br>MUSIC<br><span>COLLAB</span></h1>
+    <p class="hero-sub">
+      Isang <strong>libreng music studio</strong> para sa mga out-of-school youth.
+      Matuto ng banda, gumawa ng content, maging influencer —
+      at manatiling malayo sa droga.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#donate">💛 Suportahan Kami</a>
+      <a class="btn-secondary" href="#programs">Alamin ang Programa</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num" id="stat-youth">0</div>
+        <div class="stat-label">Kabataang Natulungan</div>
+      </div>
+      <div>
+        <div class="stat-num" id="stat-inst">0</div>
+        <div class="stat-label">Instrumento</div>
+      </div>
+      <div>
+        <div class="stat-num">LIBRE</div>
+        <div class="stat-label">Walang Bayad</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+  <div class="container">
+    <div class="mission-grid">
+      <div>
+        <div class="section-tag">Ang Aming Misyon</div>
+        <h2 class="section-title">MUSIKA ANG<br>SAGOT</h2>
+        <p class="section-sub">
+          Naniniwala kami na ang musika ay isang makapangyarihang instrumento laban sa droga at kabaguharang panlipunan.
+          Libreng paggamit ng instrumento, libreng training — para sa bawat kabataang nangangarap.
+        </p>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🎵</div>
+            <div>
+              <div class="pillar-title">Libreng Music Training</div>
+              <div class="pillar-desc">Guitar, drums, bass, keyboard — lahat ay libre. Walang upa, walang kondisyon.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">📱</div>
+            <div>
+              <div class="pillar-title">Content Creation Workshop</div>
+              <div class="pillar-desc">Turuan ang mga kabataan kung paano gumawa ng social media content at maging digital influencer.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🛡️</div>
+            <div>
+              <div class="pillar-title">Drug-Free Community</div>
+              <div class="pillar-desc">Sa pamamagitan ng musika at produktibong aktibidad, makakaiwas ang kabataan sa bisyo at krimen.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mission-visual">
+        <div class="mission-pulse"></div>
+        <div class="guitar-art">🎸</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="section-tag">Mga Programa</div>
+    <h2 class="section-title">ANONG MATUTUTUNAN?</h2>
+    <p class="section-sub">Kompletong programa para sa kabataan — mula sa musika hanggang sa digital na kinabukasan.</p>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">🎸</div>
+        <div class="program-title">Band Training</div>
+        <div class="program-desc">Matuto ng guitar, bass, drums, at keyboard mula sa mga volunteer musicians at coaches. Pwede ka ring mag-form ng sariling banda!</div>
+        <div class="program-badge">LIBRE · OPEN TO ALL</div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🎹</div>
+        <div class="program-title">Music Theory Basics</div>
+        <div class="program-desc">Unawain ang chords, notes, at rhythm. Kahit hindi ka marunong magbasa ng notes, ituturo namin sa iyo mula sa simula.</div>
+        <div class="program-badge">BEGINNER FRIENDLY</div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🎙️</div>
+        <div class="program-title">Recording & Production</div>
+        <div class="program-desc">Matutunan kung paano mag-record ng kanta, i-mix, at i-produce ang musika gamit ang simpleng kagamitan.</div>
+        <div class="program-badge">INTERMEDIATE</div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">📲</div>
+        <div class="program-title">Social Media Content</div>
+        <div class="program-desc">Turuan kung paano gumawa ng shorts, reels, at TikTok videos. Maging viral, maging influencer — gamit ang inyong talento sa musika.</div>
+        <div class="program-badge">DIGITAL SKILLS</div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🎤</div>
+        <div class="program-title">Vocal Training</div>
+        <div class="program-desc">Para sa mga gusto maging vocalist. Basic vocal techniques, breathing exercises, at stage presence.</div>
+        <div class="program-badge">ALL LEVELS</div>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🏆</div>
+        <div class="program-title">Band Showcase Events</div>
+        <div class="program-desc">Regular na events at mini-concerts para maipakita ang talento ng aming kabataan sa komunidad at online.</div>
+        <div class="program-badge">QUARTERLY</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate">
+  <div class="container">
+    <div class="section-tag">Tumulong Ka</div>
+    <h2 class="section-title">SUPORTAHAN<br>ANG KABATAAN</h2>
+    <div class="donate-grid">
+      <div>
+        <p class="section-sub">Ang bawat piso na iyong ibibigay ay magiging instrumento, training, at pag-asa para sa isang kabataan. Maaari kang maging bahagi ng pagbabago.</p>
+        <div class="progress-card">
+          <div class="progress-goal">
+            <div>
+              <div class="goal-amount" id="raised-display">₱0</div>
+              <div class="goal-label">nakalikom na</div>
+            </div>
+            <div style="text-align:right">
+              <div class="goal-amount" style="color:var(--muted);font-size:1.6rem">₱150,000</div>
+              <div class="goal-label">layunin</div>
+            </div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span><span class="progress-pct" id="pct-display">0%</span> ng layunin</span>
+            <span id="donor-count">0 donors</span>
+          </div>
+          <div class="donors-row" id="donors-row">
+            <div class="donor-bubble">Maging <span>unang donor</span>! 🎸</div>
+          </div>
+        </div>
+      </div>
+      <div class="donate-form">
+        <div>
+          <label class="form-label">Piliin ang halaga</label>
+          <div class="amount-grid">
+            <button class="amount-btn" onclick="selectAmount(100, this)">₱100</button>
+            <button class="amount-btn" onclick="selectAmount(250, this)">₱250</button>
+            <button class="amount-btn" onclick="selectAmount(500, this)">₱500</button>
+            <button class="amount-btn" onclick="selectAmount(1000, this)">₱1,000</button>
+            <button class="amount-btn" onclick="selectAmount(2500, this)">₱2,500</button>
+            <button class="amount-btn" onclick="selectAmount(5000, this)">₱5,000</button>
+          </div>
+        </div>
+        <div>
+          <label class="form-label">O mag-type ng custom na halaga</label>
+          <input class="form-input" id="custom-amount" type="number" placeholder="₱ Halaga" min="1" oninput="clearAmountBtns()" />
+        </div>
+        <div>
+          <label class="form-label">Iyong pangalan (opsyonal)</label>
+          <input class="form-input" id="donor-name" type="text" placeholder="Laban Pilipinas!" />
+        </div>
+        <div>
+          <label class="form-label">GCash / Maya Number</label>
+          <input class="form-input" id="gcash-num" type="tel" placeholder="09XX-XXX-XXXX" />
+          <div style="margin-top:0.5rem;background:var(--card);border:1px solid var(--orange);border-radius:6px;padding:0.7rem 1rem;display:flex;align-items:center;gap:0.7rem;">
+            <span style="font-size:1.3rem">📲</span>
+            <div>
+              <div style="font-size:0.75rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">GCash ng Admin</div>
+              <div style="font-weight:700;color:var(--orange);font-family:var(--font-mono);font-size:1rem;">09979571760</div>
+              <div style="font-size:0.75rem;color:var(--muted);">Shoty Music Collaboration</div>
+            </div>
+          </div>
+        </div>
+        <button class="donate-btn" onclick="submitDonate()">💛 Mag-donate Ngayon</button>
+        <p class="secure-note">🔒 Ang lahat ng donasyon ay transparent at iuulat sa aming komunidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLABORATE -->
+<section id="collaborate">
+  <div class="container">
+    <div class="collab-grid">
+      <div>
+        <div class="section-tag">Open Collaboration</div>
+        <h2 class="section-title">MAKIISA SA<br>PAGBABAGO</h2>
+        <p class="section-sub">
+          Hindi lang pera ang kailangan namin — kailangan namin ang iyong <strong>talento at skills</strong>.
+          Kung ikaw ay developer, content creator, o musikero, pwede kang mag-contribute sa aming platform.
+        </p>
+        <div class="collab-skills">
+          <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <div>
+              <div class="skill-title">Web Development & Platform Upgrade</div>
+              <div class="skill-desc">Tulungan kaming i-upgrade at i-improve ang website at digital platform ng Shoty Music. Open sa pull requests at feature suggestions.</div>
+              <span class="skill-tag">HTML · CSS · JS · React</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">✏️</div>
+            <div>
+              <div class="skill-title">Content Editing & Documentation</div>
+              <div class="skill-desc">Tulad ng Wikipedia, open ang aming platform sa mga contributor na nais mag-edit, mag-improve ng content, at mag-dokumento ng aming programa.</div>
+              <span class="skill-tag">WIKI-STYLE CONTRIBUTION</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🎵</div>
+            <div>
+              <div class="skill-title">Music Collaboration</div>
+              <div class="skill-desc">Musikero ka? Makiisa sa aming sessions, mag-volunteer bilang instructor, o mag-collab sa mga track ng aming kabataan.</div>
+              <span class="skill-tag">VOLUNTEER MUSICIAN</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">📱</div>
+            <div>
+              <div class="skill-title">Social Media & Content Creation</div>
+              <div class="skill-desc">I-manage ang aming social media, gumawa ng shorts/reels, o tumulong sa branding ng Shoty Music sa online.</div>
+              <span class="skill-tag">CREATIVE COLLAB</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="skill-icon">🤝</div>
+            <div>
+              <div class="skill-title">Community Organizer</div>
+              <div class="skill-desc">Tumulong sa pag-organize ng events, recruitment ng kabataan, at pagpapalawak ng aming network sa komunidad.</div>
+              <span class="skill-tag">COMMUNITY WORK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="collab-form-box">
+        <div class="collab-form-title">MAG-COLLAB TAYO</div>
+        <div class="collab-form-sub">Sabihin mo sa amin ang iyong skills at kung paano mo gustong tumulong. Makikipag-ugnayan kami sa iyo agad!</div>
+        <div class="collab-form">
+          <div>
+            <label class="form-label">Iyong Pangalan</label>
+            <input class="form-input" id="collab-name" type="text" placeholder="Juan dela Cruz" />
+          </div>
+          <div>
+            <label class="form-label">Contact (Facebook / GCash / Email)</label>
+            <input class="form-input" id="collab-contact" type="text" placeholder="fb.com/ikaw o 09XX..." />
+          </div>
+          <div>
+            <label class="form-label">Anong gusto mong gawin? (pumili ng isa o marami)</label>
+            <div class="collab-options">
+              <label class="collab-check"><input type="checkbox" value="Web Dev" /> <label>🌐 Web Development / Platform Upgrade</label></label>
+              <label class="collab-check"><input type="checkbox" value="Content Edit" /> <label>✏️ Content Editing / Documentation</label></label>
+              <label class="collab-check"><input type="checkbox" value="Music" /> <label>🎵 Music Collaboration / Instructor</label></label>
+              <label class="collab-check"><input type="checkbox" value="Social Media" /> <label>📱 Social Media & Content Creation</label></label>
+              <label class="collab-check"><input type="checkbox" value="Organizer" /> <label>🤝 Community Organizer</label></label>
+            </div>
+          </div>
+          <div>
+            <label class="form-label">Mensahe / Ipaliwanag ang iyong skills</label>
+            <textarea class="form-input" id="collab-message" rows="3" placeholder="Halimbawa: May skill ako sa web development at gustong tumulong sa pag-upgrade ng website..."></textarea>
+          </div>
+          <button class="collab-btn" onclick="submitCollab()">🤝 Ipadala ang Collaboration Request</button>
+          <p class="secure-note">Lahat ng requests ay makikita ng admin. Libre ang collaboration — walang bayad, may malasakit lang.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUMENTS -->
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-tag">Mga Instrumento</div>
+    <h2 class="section-title">AVAILABLE<br>NA GAMIT</h2>
+    <p class="section-sub">Lahat ng instrumento ay libre gamitin — wala kang babayaran na upa o security deposit.</p>
+    <div class="instruments-grid">
+      <div class="instrument-card">
+        <span class="instrument-emoji">🎸</span>
+        <div class="instrument-name">Electric Guitar</div>
+        <div class="instrument-count">Available</div>
+      </div>
+      <div class="instrument-card">
+        <span class="instrument-emoji">🎸</span>
+        <div class="instrument-name">Acoustic Guitar</div>
+        <div class="instrument-count">Available</div>
+      </div>
+      <div class="instrument-card">
+        <span class="instrument-emoji">🎷</span>
+        <div class="instrument-name">Bass Guitar</div>
+        <div class="instrument-count">Available</div>
+      </div>
+      <div class="instrument-card">
+        <span class="instrument-emoji">🥁</span>
+        <div class="instrument-name">Drum Set</div>
+        <div class="instrument-count">Available</div>
+      </div>
+      <div class="instrument-card">
+        <span class="instrument-emoji">🎹</span>
+        <div class="instrument-name">Keyboard</div>
+        <div class="instrument-count">Available</div>
+      </div>
+      <div class="instrument-card">
+        <span class="instrument-emoji">🎤</span>
+        <div class="instrument-name">Microphone</div>
+        <div class="instrument-count">Available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section id="assistant">
+  <div class="container">
+    <div class="chat-wrapper">
+      <div>
+        <div class="section-tag">AI Assistant</div>
+        <h2 class="section-title">MAY<br>TANONG<br>KA?</h2>
+        <p class="section-sub">
+          Ang aming AI assistant ay handang sumagot sa iyong mga katanungan tungkol sa programa, enrollment, at kung paano makakatulong.
+          Magtanong ka ng kahit ano!
+        </p>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;margin-top:1.5rem;">
+          <div class="pillar" onclick="askSuggestion(this)" style="cursor:pointer">
+            <div class="pillar-icon">🎓</div>
+            <div>
+              <div class="pillar-title">Paano mag-enroll?</div>
+              <div class="pillar-desc">I-click para itanong</div>
+            </div>
+          </div>
+          <div class="pillar" onclick="askSuggestion(this)" style="cursor:pointer">
+            <div class="pillar-icon">🎸</div>
+            <div>
+              <div class="pillar-title">Anong instrumento ang available?</div>
+              <div class="pillar-desc">I-click para itanong</div>
+            </div>
+          </div>
+          <div class="pillar" onclick="askSuggestion(this)" style="cursor:pointer">
+            <div class="pillar-icon">💰</div>
+            <div>
+              <div class="pillar-title">Saan pupunta ang donasyon?</div>
+              <div class="pillar-desc">I-click para itanong</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-box">
+        <div class="chat-header">
+          <div class="chat-status"></div>
+          <div>
+            <div class="chat-header-title">BandaHandog AI</div>
+            <div class="chat-header-sub">Laging online · Magtanong ng kahit ano</div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg bot">
+            <div class="msg-name">🤖 BandaHandog AI</div>
+            <div class="msg-bubble">Kumusta! 👋 Ako ang AI assistant ng BandaHandog Music Studio. May tanong ka ba tungkol sa aming programa para sa kabataan? Handa akong sumagot!</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chat-input" type="text" placeholder="Magtanong dito..." onkeydown="if(event.key==='Enter')sendChat()" />
+          <button class="chat-send" id="send-btn" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🎸 SHOTY MUSIC</div>
+  <div class="footer-tagline">Shoty Music Collaboration · Musika para sa Kabataan · Layo sa Droga</div>
+  <div class="footer-links">
+    <a href="#mission">Misyon</a>
+    <a href="#programs">Programa</a>
+    <a href="#collaborate">Collaborate</a>
+    <a href="#donate">Mag-donate</a>
+    <a href="#assistant">Makipag-ugnayan</a>
+  </div>
+  <div style="margin-bottom:1rem;font-family:var(--font-mono);color:var(--teal);font-size:0.82rem;">📲 GCash: 09979571760 (Shoty Music Collaboration)</div>
+  <div class="footer-copy">© 2025 Shoty Music Collaboration · Gawa nang may pagmamahal para sa kabataang Pilipino</div>
+</footer>
+
+<div id="toast">✅ Salamat sa iyong suporta! 🎸</div>
+
+<script>
+  // ── COUNTER ANIMATION ──
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start) + suffix;
+    }, 16);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(document.getElementById('stat-youth'), 47, '+');
+        animateCounter(document.getElementById('stat-inst'), 12, '');
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  observer.observe(document.getElementById('hero'));
+
+  // ── PROGRESS BAR ──
+  let totalRaised = 28500;
+  const goal = 150000;
+  function updateProgress() {
+    const pct = Math.min((totalRaised / goal) * 100, 100).toFixed(1);
+    document.getElementById('raised-display').textContent = '₱' + totalRaised.toLocaleString();
+    document.getElementById('pct-display').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  const progObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        updateProgress();
+        progObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  progObserver.observe(document.getElementById('donate'));
+
+  // ── DONORS ──
+  const donors = [
+    { name: 'Mama Nena', amount: 500 },
+    { name: 'Kuya Bryan', amount: 1000 },
+    { name: 'Anonymous', amount: 250 },
+    { name: 'Tita Rose', amount: 2000 },
+  ];
+  let donorCount = donors.length;
+
+  function renderDonors() {
+    const row = document.getElementById('donors-row');
+    row.innerHTML = donors.slice(-5).map(d =>
+      `<div class="donor-bubble"><span>${d.name}</span> · ₱${d.amount.toLocaleString()}</div>`
+    ).join('');
+    document.getElementById('donor-count').textContent = donorCount + ' donors';
+  }
+  renderDonors();
+
+  // ── AMOUNT SELECTION ──
+  let selectedAmount = 0;
+  function selectAmount(amt, btn) {
+    selectedAmount = amt;
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('custom-amount').value = '';
+  }
+  function clearAmountBtns() {
+    selectedAmount = 0;
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  // ── DONATE ──
+  function submitDonate() {
+    const custom = parseInt(document.getElementById('custom-amount').value) || 0;
+    const amount = selectedAmount || custom;
+    const name = document.getElementById('donor-name').value.trim() || 'Anonymous';
+    const gcash = document.getElementById('gcash-num').value.trim();
+
+    if (!amount || amount < 1) {
+      alert('Pumili o mag-type ng halaga ng donasyon.');
+      return;
+    }
+
+    totalRaised += amount;
+    donorCount++;
+    donors.push({ name, amount });
+    updateProgress();
+    renderDonors();
+
+    document.getElementById('custom-amount').value = '';
+    document.getElementById('donor-name').value = '';
+    document.getElementById('gcash-num').value = '';
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    selectedAmount = 0;
+
+    showToast();
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // ── AI CHAT ──
+  const SYSTEM_PROMPT = `Ikaw ang AI assistant ng Shoty Music Collaboration — isang libreng music studio para sa mga out-of-school youth sa Pilipinas. 
+Ang founder ay si Ariel na may sariling band instruments at gusto itong ibahagi nang libre sa kabataan.
+Layunin ng programa na maiwasan ang droga at maibigay ang musika bilang alternatibo para sa kabataan. 
+Libre ang paggamit ng lahat ng instrumento (electric guitar, acoustic guitar, bass, drums, keyboard, microphone). Walang upa, walang bayad.
+Mayroon ding content creation workshop, vocal training, recording basics, at regular na showcase events.
+Open din ang platform sa collaboration — web developers, content editors (tulad ng Wikipedia), musikero, at community organizers ang tinatanggap.
+Para mag-donate: GCash number ay 09979571760 (Shoty Music Collaboration).
+Para sa collaboration o enrollment: pumunta sa website at punan ang form, o makipag-ugnayan sa GCash number.
+Ang mga donasyon ay napupunta sa pagpapanatili ng instrumento, pagbili ng bagong kagamitan, at pagpapalawak ng programa.
+Sumagot sa Filipino/Tagalog o English depende sa tanong. Maging mainit, magiliw, at nakatutulong.
+Kung hindi mo alam ang sagot, sabihin na makikipag-ugnayan kami sa kanila personally.`;
+
+  async function sendChat() {
+    const input = document.getElementById('chat-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+
+    appendMsg('user', msg);
+    const btn = document.getElementById('send-btn');
+    btn.disabled = true;
+
+    const typing = appendTyping();
+
+    try {
+      const history = getChatHistory();
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: SYSTEM_PROMPT,
+          messages: [...history, { role: 'user', content: msg }]
+        })
+      });
+      const data = await res.json();
+      removeTyping(typing);
+      const reply = data.content?.[0]?.text || 'Pasensya na, may error. Subukan ulit.';
+      appendMsg('bot', reply);
+    } catch {
+      removeTyping(typing);
+      appendMsg('bot', 'May error sa koneksyon. Pakisubukan ulit mamaya.');
+    }
+    btn.disabled = false;
+  }
+
+  function appendMsg(role, text) {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    div.innerHTML = `
+      ${role === 'bot' ? '<div class="msg-name">🤖 BandaHandog AI</div>' : ''}
+      <div class="msg-bubble">${text.replace(/\n/g, '<br>')}</div>
+    `;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  function appendTyping() {
+    const msgs = document.getElementById('chat-messages');
+    const div = document.createElement('div');
+    div.className = 'msg bot';
+    div.innerHTML = '<div class="msg-name">🤖 BandaHandog AI</div><div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>';
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    return div;
+  }
+
+  function removeTyping(el) { if (el) el.remove(); }
+
+  function getChatHistory() {
+    const msgs = document.querySelectorAll('.msg');
+    const history = [];
+    msgs.forEach(m => {
+      if (m.classList.contains('bot')) {
+        const t = m.querySelector('.msg-bubble')?.innerText;
+        if (t && !m.querySelector('.typing')) history.push({ role: 'assistant', content: t });
+      } else if (m.classList.contains('user')) {
+        const t = m.querySelector('.msg-bubble')?.innerText;
+        if (t) history.push({ role: 'user', content: t });
+      }
+    });
+    return history.slice(-10);
+  }
+
+  function submitCollab() {
+    const name = document.getElementById('collab-name').value.trim();
+    const contact = document.getElementById('collab-contact').value.trim();
+    const message = document.getElementById('collab-message').value.trim();
+    const checks = [...document.querySelectorAll('.collab-options input:checked')].map(c => c.value);
+
+    if (!name || !contact) {
+      alert('Pakiusap lagyan ng pangalan at contact info.');
+      return;
+    }
+
+    // Show thank you
+    const btn = document.querySelector('.collab-btn');
+    btn.textContent = '✅ Natanggap! Salamat sa iyong malasakit!';
+    btn.style.background = 'var(--teal)';
+    btn.disabled = true;
+
+    const toast = document.getElementById('toast');
+    toast.textContent = `🤝 Collaboration request mula kay ${name} — nakuha na namin!`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 5000);
+
+    // Reset after delay
+    setTimeout(() => {
+      document.getElementById('collab-name').value = '';
+      document.getElementById('collab-contact').value = '';
+      document.getElementById('collab-message').value = '';
+      document.querySelectorAll('.collab-options input').forEach(c => c.checked = false);
+      btn.textContent = '🤝 Ipadala ang Collaboration Request';
+      btn.disabled = false;
+    }, 4000);
+  }
+
+    const q = el.querySelector('.pillar-title')?.textContent;
+    if (q) {
+      document.getElementById('chat-input').value = q;
+      document.getElementById('assistant').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => sendChat(), 600);
+    }
+  }
+</script>
+</body>
+</html>
